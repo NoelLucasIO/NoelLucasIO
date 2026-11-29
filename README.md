@@ -13,8 +13,12 @@ SLO-based burn-rate alerting, and timed DR drills with measured RTO/RPO.
 with a custom execution environment: host bootstrap, journal shipping to Loki and Splunk, and KVM VM provisioning
 with addresses allocated from Infoblox NIOS. Idempotent, ansible-lint (production profile) and gitleaks in CI.
 
+**[kiss-kubernetes](https://github.com/NoelLucasIO/kiss-kubernetes)**: Keep It Stupid Simple air-gapped Kubernetes 1.37 on
+Fedora Server 45 with Ansible and AAP: one checksum-verified bundle crosses the gap, VMs are kickstarted on KVM, and the
+cluster scales from a single node to an HA control plane. SELinux enforcing, no default route needed, tested end to end.
+
 ### Stack
-Linux · Podman · Terraform · Ansible / AAP · Kubernetes (k3s/RKE2) · Prometheus · Grafana · S3 object storage · TLS/PKI · DNS
+Linux · Podman · Terraform · Ansible / AAP · Kubernetes (kubeadm/k3s/RKE2) · Prometheus · Grafana · S3 object storage · TLS/PKI · DNS
 
 ### Writing
 Technical articles and postmortems at **[noellucas.io](https://noellucas.io)**
