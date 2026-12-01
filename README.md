@@ -1,24 +1,29 @@
 # Noel Lucas
 
-Infrastructure engineer with 26+ years across storage, Linux, networking, security and observability.
-Multi-petabyte object storage, Prometheus/Thanos and Splunk observability, and DR planning for
-enterprise and financial-sector environments.
+Infrastructure, platform and reliability engineer with 26+ years across storage, Linux, networking, security
+and observability. Most recently owned 40+ PB of object storage across eight sites; today I build the platform
+around it as code: Terraform, Ansible Automation Platform, CI/CD, SLO-based alerting and tested DR.
 
 ### Currently building
 **[sre-lab](https://github.com/NoelLucasIO/sre-lab)**: a home-lab reliability platform built the way production should be:
 Terraform modules with remote state, CI/CD with change-risk gates and automatic rollback,
-SLO-based burn-rate alerting, and timed DR drills with measured RTO/RPO.
+SLO-based burn-rate alerting, and timed DR drills with measured RTO/RPO (23-minute rebuild against a 60-minute target).
 
-**[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)**: Ansible content run from Ansible Automation Platform 2.7
-with a custom execution environment: host bootstrap, journal shipping to Loki and Splunk, and KVM VM provisioning
-with addresses allocated from Infoblox NIOS. Idempotent, ansible-lint (production profile) and gitleaks in CI.
+**[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)**: the whole lab run from Ansible Automation Platform 2.7
+with a custom execution environment. Unattended builds of vendor appliances on KVM (Hitachi HCP, Ivanti vTM) with addresses
+allocated from Infoblox NIOS, a step-ca private CA with a YubiKey-held offline root, Keycloak / Active Directory SSO,
+encrypted Proxmox Backup Server backups with an offsite copy on Backblaze B2, and two small AI services (Cairn and Hearth).
+Idempotent, ansible-lint (production profile) and gitleaks in CI.
 
 **[kiss-kubernetes](https://github.com/NoelLucasIO/kiss-kubernetes)**: Keep It Stupid Simple air-gapped Kubernetes 1.37 on
 Fedora Server 45 with Ansible and AAP: one checksum-verified bundle crosses the gap, VMs are kickstarted on KVM, and the
 cluster scales from a single node to an HA control plane. SELinux enforcing, no default route needed, tested end to end.
 
 ### Stack
-Linux · Podman · Terraform · Ansible / AAP · Kubernetes (kubeadm/k3s/RKE2) · Prometheus · Grafana · S3 object storage · TLS/PKI · DNS
+Linux · Podman · Terraform · Ansible / AAP · GitHub Actions · Kubernetes (kubeadm/k3s/RKE2) · Python · AWS ·
+Prometheus · Grafana · Loki · S3 object storage · TLS/PKI · DNS / Infoblox
 
 ### Writing
-Technical articles and postmortems at **[noellucas.io](https://noellucas.io)**
+- **[Cairn and Hearth](https://ai.noellucas.io/)**: a memory for Claude (an MCP server over PostgreSQL) and a local LLM for my books
+- **[Hitachi Content Platform: an architecture reference](https://hcp.noellucas.io/)**: what the product documentation leaves out
+- More articles and postmortems at **[noellucas.io](https://www.noellucas.io/)**
