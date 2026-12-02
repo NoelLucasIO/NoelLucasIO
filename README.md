@@ -19,6 +19,10 @@ Idempotent, ansible-lint (production profile) and gitleaks in CI.
 Fedora Server 45 with Ansible and AAP: one checksum-verified bundle crosses the gap, VMs are kickstarted on KVM, and the
 cluster scales from a single node to an HA control plane. SELinux enforcing, no default route needed, tested end to end.
 
+**[Utilities](https://github.com/NoelLucasIO/Utilities)**: a growing collection of small scripts, fixes and tools from my Linux
+workstation and home lab, each self-contained with its own README. First up: g9-wake-fix, which clears flickering and corrupted
+frames on a monitor after it wakes, on NVIDIA with KDE Plasma (Wayland).
+
 ### Stack
 Linux · Podman · Terraform · Ansible / AAP · GitHub Actions · Kubernetes (kubeadm/k3s/RKE2) · Python · AWS ·
 Prometheus · Grafana · Loki · S3 object storage · TLS/PKI · DNS / Infoblox
