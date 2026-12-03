@@ -19,9 +19,12 @@ Idempotent, ansible-lint (production profile) and gitleaks in CI.
 Fedora Server 45 with Ansible and AAP: one checksum-verified bundle crosses the gap, VMs are kickstarted on KVM, and the
 cluster scales from a single node to an HA control plane. SELinux enforcing, no default route needed, tested end to end.
 
-**[Utilities](https://github.com/NoelLucasIO/Utilities)**: a growing collection of small scripts, fixes and tools from my Linux
-workstation and home lab, each self-contained with its own README. First up: g9-wake-fix, which clears flickering and corrupted
-frames on a monitor after it wakes, on NVIDIA with KDE Plasma (Wayland).
+**[Utilities](https://github.com/NoelLucasIO/Utilities)**: a growing collection of small scripts and tools from my workstation,
+home lab and field work, each self-contained, tested and documented. So far: **hcp-mqe-search** searches Hitachi Content Platform
+namespaces through the Metadata Query API and summarizes them by size, age and type (tested on HCP 10.1, no dependencies);
+**ad-ldaps-cert-check** finds every AD domain controller through DNS and checks its LDAPS certificate for expiry, trust and
+name match; **ssl-pfx-converter** splits a PFX bundle (such as a Venafi download) into key, certificate, chain and full chain;
+and **g9-wake-fix** clears flickering frames on a monitor after it wakes, on NVIDIA with KDE Plasma (Wayland).
 
 ### Stack
 Linux · Podman · Terraform · Ansible / AAP · GitHub Actions · Kubernetes (kubeadm/k3s/RKE2) · Python · AWS ·
