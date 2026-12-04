@@ -1,40 +1,55 @@
 # Noel Lucas
 
-Infrastructure, platform and reliability engineer with 26+ years across storage, Linux, networking, security
-and observability. Most recently owned 40+ PB of object storage across eight sites; today I build the platform
-around it as code: Terraform, Ansible Automation Platform, CI/CD, SLO-based alerting and tested DR.
+**Infrastructure and reliability engineer · 26+ years across storage, Linux, networking, security and observability**
 
-### Currently building
-**[sre-lab](https://github.com/NoelLucasIO/sre-lab)**: a home-lab reliability platform built the way production should be:
-Terraform modules with remote state, CI/CD with change-risk gates and automatic rollback,
-SLO-based burn-rate alerting, and timed DR drills with measured RTO/RPO (23-minute rebuild against a 60-minute target).
+[![noellucas.io](https://img.shields.io/badge/web-noellucas.io-0A66C2)](https://www.noellucas.io/)
+[![Credly](https://img.shields.io/badge/Credly-certifications-FF6B00)](https://www.credly.com/users/noel-lucas.d331ccf6)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ndlucas-0A66C2)](https://www.linkedin.com/in/ndlucas/)
 
-**[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)**: the whole lab run from Ansible Automation Platform 2.7
-with a custom execution environment. Unattended builds of vendor appliances on KVM (Hitachi HCP, Ivanti vTM) with addresses
-allocated from Infoblox NIOS, a step-ca private CA with a YubiKey-held offline root, Keycloak / Active Directory SSO,
-encrypted Proxmox Backup Server backups with an offsite copy on Backblaze B2, and three small AI services (Cairn, Hearth and
-the hcp-mcp servers for HCP).
-Idempotent, ansible-lint (production profile) and gitleaks in CI.
+- **Storage at scale:** sole subject-matter expert for 40+ PB of object storage across eight sites
+  (Hitachi HCP, HCP for Cloud Scale, VSP One Object), plus the load balancing and observability around it.
+- **Infrastructure as code:** Terraform, Ansible Automation Platform and GitHub Actions, with approval
+  gates, automatic rollback and nightly drift detection.
+- **Reliability you can measure:** SLO burn-rate alerting with real on-call, and a timed DR drill that
+  recovered in 23 minutes against a 60-minute target.
+- **Security built in:** a private CA with a hardware-held root, SSO, signed commits, and secret
+  scanning over full history in CI.
 
-**[kiss-kubernetes](https://github.com/NoelLucasIO/kiss-kubernetes)**: Keep It Stupid Simple air-gapped Kubernetes 1.37 on
-Fedora Server 45 with Ansible and AAP: one checksum-verified bundle crosses the gap, VMs are kickstarted on KVM, and the
-cluster scales from a single node to an HA control plane. SELinux enforcing, no default route needed, tested end to end.
+## Projects
 
-**[Utilities](https://github.com/NoelLucasIO/Utilities)**: a growing collection of small scripts and tools from my workstation,
-home lab and field work, each self-contained, tested and documented. So far: **hcp-mcp** is an MCP server that gives an AI
-assistant safe access to Hitachi Content Platform: search, capacity, replication health and tenant administration, with two
-privilege-separated servers, dry runs for every write and lockout-safe logins ([write-up](https://ai.noellucas.io/hcp-mcp.html));
-**hcp-mqe-search** searches Hitachi Content Platform
-namespaces through the Metadata Query API and summarizes them by size, age and type (tested on HCP 10.1, no dependencies);
-**ad-ldaps-cert-check** finds every AD domain controller through DNS and checks its LDAPS certificate for expiry, trust and
-name match; **ssl-pfx-converter** splits a PFX bundle (such as a Venafi download) into key, certificate, chain and full chain;
-and **g9-wake-fix** clears flickering frames on a monitor after it wakes, on NVIDIA with KDE Plasma (Wayland).
+| Project | What it shows | Proof |
+|---|---|---|
+| **[sre-lab](https://github.com/NoelLucasIO/sre-lab)** | SRE practice end to end: Terraform with locked state and policy-as-code, CI/CD with approval gates and auto-rollback, SLOs and on-call, offsite backups | VMs rebuilt in **70 s** · DR drill **23 min** vs 60 · real outage paged in **10 min**, blameless postmortem |
+| **[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)** | The whole lab run from AAP 2.7: unattended vendor-appliance builds on KVM (Hitachi HCP, Ivanti vTM) with Infoblox IPAM, step-ca PKI, Keycloak / AD SSO, Proxmox Backup Server with an offsite copy | ansible-lint production profile · gitleaks over full history in CI |
+| **[kiss-kubernetes](https://github.com/NoelLucasIO/kiss-kubernetes)** | Air-gapped Kubernetes on Fedora Server 45: one checksum-verified bundle crosses the gap, single node to HA control plane, SELinux enforcing | **31/31** verify checks · **0** SELinux denials · HA failover in **~25 s** |
+| **[Utilities](https://github.com/NoelLucasIO/Utilities)** | Small, self-contained tools from the workstation, the lab and the field | see below |
 
-### Stack
-Linux · Podman · Terraform · Ansible / AAP · GitHub Actions · Kubernetes (kubeadm/k3s/RKE2) · Python · AWS ·
-Prometheus · Grafana · Loki · S3 object storage · TLS/PKI · DNS / Infoblox
+**From Utilities:**
+- **hcp-mcp**: an MCP server that gives an AI assistant safe access to Hitachi Content Platform: search,
+  capacity, replication health and tenant admin, with two privilege-separated servers, a dry run for every
+  write and lockout-safe logins. **134 tests.** ([write-up](https://ai.noellucas.io/hcp-mcp.html))
+- **hcp-mqe-search**: searches HCP namespaces through the Metadata Query API and summarizes them by size,
+  age and type (tested on HCP 10.1, no dependencies).
+- **ad-ldaps-cert-check**: finds every AD domain controller through DNS and checks its LDAPS certificate
+  for expiry, trust and name match.
+- **ssl-pfx-converter**: splits a PFX bundle (such as a Venafi download) into key, certificate, chain and full chain.
+- **g9-wake-fix**: clears flickering frames on a monitor after it wakes (NVIDIA, KDE Plasma on Wayland).
 
-### Writing
+## Stack
+
+| Area | Tools |
+|---|---|
+| Storage | Hitachi HCP · HCP for Cloud Scale · VSP One · S3 object storage · Nasuni |
+| Automation | Ansible / AAP · Terraform · GitHub Actions · Python · Bash |
+| Platform | Linux (Fedora / RHEL) · KVM / libvirt · Podman · Kubernetes (kubeadm, k3s, RKE2) · AWS |
+| Observability | Prometheus · Thanos · Grafana · Loki · Splunk · PagerDuty |
+| Network & security | DNS / Infoblox NIOS · F5 BIG-IP (LTM, GTM) · Ivanti vTM · TLS / PKI (step-ca, Venafi) · Keycloak / Active Directory |
+
+**Certifications:** Oracle OCP (10g, 11g, 12c) · MCSE (NT4 to 2008) · CompTIA Linux+, Network+, Project+
+· badges on [Credly](https://www.credly.com/users/noel-lucas.d331ccf6)
+
+## Writing
+
 - **[hcp-mcp: an AI that works on HCP without the keys to it](https://ai.noellucas.io/hcp-mcp.html)**: an MCP server for Hitachi Content Platform, designed around what it must never be able to do
 - **[Two Clusters, One Link](https://hcp.noellucas.io/replication.html)**: HCP active-active replication, measured: timings, link health and three certificate traps
 - **[Cairn and Hearth](https://ai.noellucas.io/)**: a memory for Claude (an MCP server over PostgreSQL) and a local LLM for my books
