@@ -30,6 +30,9 @@
   write and lockout-safe logins. **134 tests.** ([write-up](https://ai.noellucas.io/hcp-mcp.html))
 - **hcp-mqe-search**: searches HCP namespaces through the Metadata Query API and summarizes them by size,
   age and type (tested on HCP 10.1, no dependencies).
+- **rhino-kvm-build**: builds a single-node VSP One Object S Series 4.4.x VM on KVM/libvirt from the installer ISO,
+  scripted from install to a working node, with prompts for hardware, networking, DNS and NTP.
+  **Only for non-production dev use.**
 - **ad-ldaps-cert-check**: finds every AD domain controller through DNS and checks its LDAPS certificate
   for expiry, trust and name match.
 - **ssl-pfx-converter**: splits a PFX bundle (such as a Venafi download) into key, certificate, chain and full chain.
