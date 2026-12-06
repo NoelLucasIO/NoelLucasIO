@@ -33,6 +33,10 @@
 - **rhino-kvm-build**: builds a single-node VSP One Object S Series 4.4.x VM on KVM/libvirt from the installer ISO,
   scripted from install to a working node, with prompts for hardware, networking, DNS and NTP.
   **Only for non-production dev use.**
+- **vsp1o-kvm-build**: builds a 3-node VSP One Object 3.4.x lab cluster on KVM/libvirt from the installer ISO:
+  unattended OS install, deployment and DNS/NTP cutover in about 45 minutes, with optional Keycloak admin,
+  signed region certificate and S Series storage component through the management API.
+  **Only for non-production dev use.**
 - **ad-ldaps-cert-check**: finds every AD domain controller through DNS and checks its LDAPS certificate
   for expiry, trust and name match.
 - **ssl-pfx-converter**: splits a PFX bundle (such as a Venafi download) into key, certificate, chain and full chain.
@@ -53,6 +57,7 @@
 
 ## Writing
 
+- **[VSP One Object: an architecture reference](https://vsp1o.noellucas.io/)**: Hitachi's Kubernetes-based S3 platform, checked against a running 3.4.1 cluster, with a topology and one S3 PUT traced end to end
 - **[hcp-mcp: an AI that works on HCP without the keys to it](https://ai.noellucas.io/hcp-mcp.html)**: an MCP server for Hitachi Content Platform, designed around what it must never be able to do
 - **[Two Clusters, One Link](https://hcp.noellucas.io/replication.html)**: HCP active-active replication, measured: timings, link health and three certificate traps
 - **[Cairn and Hearth](https://ai.noellucas.io/)**: a memory for Claude (an MCP server over PostgreSQL) and a local LLM for my books
