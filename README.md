@@ -31,7 +31,7 @@
 - **vsp1o-mcp**: an MCP server for VSP One Object with three privilege-separated servers (management API
   through a least-privilege Keycloak client, S3 as one user, node operations over SSH), a one-call health
   report that matches findings to known issues, a dry run for every change and typed confirmation for
-  one-way ones. **45 tests.**
+  one-way ones. **45 tests.** ([write-up](https://ai.noellucas.io/vsp1o-mcp.html))
 - **hcp-mqe-search**: searches HCP namespaces through the Metadata Query API and summarizes them by size,
   age and type (tested on HCP 10.1, no dependencies).
 - **rhino-kvm-build**: builds a single-node VSP One Object S Series 4.4.x VM on KVM/libvirt from the installer ISO,
