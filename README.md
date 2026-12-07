@@ -20,7 +20,7 @@
 | Project | What it shows | Proof |
 |---|---|---|
 | **[sre-lab](https://github.com/NoelLucasIO/sre-lab)** | SRE practice end to end: Terraform with locked state and policy-as-code, CI/CD with approval gates and auto-rollback, SLOs and on-call, offsite backups | VMs rebuilt in **70 s** · DR drill **23 min** vs 60 · real outage paged in **10 min**, blameless postmortem |
-| **[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)** | The whole lab run from AAP 2.7: unattended vendor-appliance builds on KVM (Hitachi HCP, Ivanti vTM) with Infoblox IPAM, step-ca PKI, Keycloak / AD SSO, Proxmox Backup Server with an offsite copy | ansible-lint production profile · gitleaks over full history in CI |
+| **[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)** | The whole lab run from AAP 2.7: unattended vendor-appliance builds on KVM (Hitachi HCP, VSP One Object, Ivanti vTM) with Infoblox IPAM, step-ca PKI, Keycloak / AD SSO, Proxmox Backup Server with an offsite copy | ansible-lint production profile · gitleaks over full history in CI |
 | **[kiss-kubernetes](https://github.com/NoelLucasIO/kiss-kubernetes)** | Air-gapped Kubernetes on Fedora Server 45: one checksum-verified bundle crosses the gap, single node to HA control plane, SELinux enforcing | **31/31** verify checks · **0** SELinux denials · HA failover in **~25 s** |
 | **[Utilities](https://github.com/NoelLucasIO/Utilities)** | Small, self-contained tools from the workstation, the lab and the field | see below |
 
@@ -28,6 +28,10 @@
 - **hcp-mcp**: an MCP server that gives an AI assistant safe access to Hitachi Content Platform: search,
   capacity, replication health and tenant admin, with two privilege-separated servers, a dry run for every
   write and lockout-safe logins. **134 tests.** ([write-up](https://ai.noellucas.io/hcp-mcp.html))
+- **vsp1o-mcp**: an MCP server for VSP One Object with three privilege-separated servers (management API
+  through a least-privilege Keycloak client, S3 as one user, node operations over SSH), a one-call health
+  report that matches findings to known issues, a dry run for every change and typed confirmation for
+  one-way ones. **45 tests.**
 - **hcp-mqe-search**: searches HCP namespaces through the Metadata Query API and summarizes them by size,
   age and type (tested on HCP 10.1, no dependencies).
 - **rhino-kvm-build**: builds a single-node VSP One Object S Series 4.4.x VM on KVM/libvirt from the installer ISO,
