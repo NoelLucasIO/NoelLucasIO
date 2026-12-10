@@ -1,6 +1,6 @@
 # Noel Lucas
 
-**Infrastructure and reliability engineer · 26+ years across storage, Linux, networking, security and observability**
+**Infrastructure and reliability engineer · storage, Linux, networking, security and observability**
 
 [![noellucas.io](https://img.shields.io/badge/web-noellucas.io-0A66C2)](https://www.noellucas.io/)
 [![Credly](https://img.shields.io/badge/Credly-certifications-FF6B00)](https://www.credly.com/users/noel-lucas.d331ccf6)
@@ -56,7 +56,7 @@
 | Observability | Prometheus · Thanos · Grafana · Loki · Splunk · PagerDuty |
 | Network & security | DNS / Infoblox NIOS · F5 BIG-IP (LTM, GTM) · Ivanti vTM · TLS / PKI (step-ca, Venafi) · Keycloak / Active Directory |
 
-**Certifications:** Oracle OCP (10g, 11g, 12c) · MCSE (NT4 to 2008) · CompTIA Linux+, Network+, Project+
+**Certifications:** Oracle Certified Professional (OCP) · CompTIA Linux+, Network+, Project+
 · badges on [Credly](https://www.credly.com/users/noel-lucas.d331ccf6)
 
 ## Writing
