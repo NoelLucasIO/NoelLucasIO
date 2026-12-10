@@ -1,6 +1,6 @@
 # Noel Lucas
 
-**Infrastructure and reliability engineer · storage, Linux, networking, security and observability**
+**Object storage, infrastructure & reliability engineering · Linux, networking, security and observability**
 
 [![noellucas.io](https://img.shields.io/badge/web-noellucas.io-0A66C2)](https://www.noellucas.io/)
 [![Credly](https://img.shields.io/badge/Credly-certifications-FF6B00)](https://www.credly.com/users/noel-lucas.d331ccf6)
