@@ -12,6 +12,9 @@
   gates, automatic rollback and nightly drift detection.
 - **Reliability you can measure:** SLO burn-rate alerting with real on-call, and a timed DR drill that
   recovered in 23 minutes against a 60-minute target.
+- **ITSM in practice:** ServiceNow in production on my last assignment (incidents, CMDB, changes through
+  CAB), and in the lab Alertmanager opens and resolves ServiceNow incidents through Event-Driven Ansible
+  while automation runs inside standard changes.
 - **Security built in:** a private CA with a hardware-held root, SSO, signed commits, and secret
   scanning over full history in CI.
 
@@ -20,7 +23,7 @@
 | Project | What it shows | Proof |
 |---|---|---|
 | **[sre-lab](https://github.com/NoelLucasIO/sre-lab)** | SRE practice end to end: Terraform with locked state and policy-as-code, CI/CD with approval gates and auto-rollback, SLOs and on-call, offsite backups | VMs rebuilt in **70 s** · DR drill **23 min** vs 60 · real outage paged in **10 min**, blameless postmortem |
-| **[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)** | The whole lab run from AAP 2.7: unattended vendor-appliance builds on KVM (Hitachi HCP, VSP One Object, Ivanti vTM) with Infoblox IPAM, step-ca PKI, Keycloak / AD SSO, Proxmox Backup Server with an offsite copy | ansible-lint production profile · gitleaks over full history in CI |
+| **[ansible-homelab](https://github.com/NoelLucasIO/ansible-homelab)** | The whole lab run from AAP 2.7: unattended vendor-appliance builds on KVM (Hitachi HCP, VSP One Object, Ivanti vTM) with Infoblox IPAM, step-ca PKI, Keycloak / AD SSO, Proxmox Backup Server with an offsite copy, and ServiceNow ITSM: Event-Driven Ansible turns alerts into incidents, jobs run gated by standard changes, NetBox feeds the CMDB | ansible-lint production profile · gitleaks over full history in CI · every Alertmanager route asserted with amtool before deploy |
 | **[kiss-kubernetes](https://github.com/NoelLucasIO/kiss-kubernetes)** | Air-gapped Kubernetes on Fedora Server 45: one checksum-verified bundle crosses the gap, single node to HA control plane, SELinux enforcing | **31/31** verify checks · **0** SELinux denials · HA failover in **~25 s** |
 | **[Utilities](https://github.com/NoelLucasIO/Utilities)** | Small, self-contained tools from the workstation, the lab and the field | see below |
 
@@ -51,9 +54,9 @@
 | Area | Tools |
 |---|---|
 | Storage | Hitachi HCP · HCP for Cloud Scale · VSP One · S3 object storage · Nasuni |
-| Automation | Ansible / AAP · Terraform · GitHub Actions · Python · Bash |
+| Automation | Ansible / AAP · Event-Driven Ansible · Terraform · GitHub Actions · Python · Bash |
 | Platform | Linux (Fedora / RHEL) · KVM / libvirt · Podman · Kubernetes (kubeadm, k3s, RKE2) · AWS |
-| Observability | Prometheus · Thanos · Grafana · Loki · Splunk · PagerDuty |
+| Observability & ITSM | Prometheus · Thanos · Alertmanager · Grafana · Loki · Splunk · PagerDuty · ServiceNow (ITSM, CMDB, change) |
 | Network & security | DNS / Infoblox NIOS · F5 BIG-IP (LTM, GTM) · Ivanti vTM · TLS / PKI (step-ca, Venafi) · Keycloak / Active Directory |
 
 **Certifications:** Oracle Certified Professional (OCP) · CompTIA Linux+, Network+, Project+
