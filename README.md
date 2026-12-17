@@ -64,6 +64,7 @@
 
 ## Writing
 
+- **[Tideline: patching by policy](https://tideline.noellucas.io/)**: every pending update (Linux, containers, firmware, appliances, Windows VMs) in one dashboard, then installed by policy from AAP with approvals, a backup first and automatic rollback
 - **[VSP One Object: an architecture reference](https://vsp1o.noellucas.io/)**: Hitachi's Kubernetes-based S3 platform, checked against a running 3.4.1 cluster, with a topology and one S3 PUT traced end to end
 - **[hcp-mcp: an AI that works on HCP without the keys to it](https://ai.noellucas.io/hcp-mcp.html)**: an MCP server for Hitachi Content Platform, designed around what it must never be able to do
 - **[Two Clusters, One Link](https://hcp.noellucas.io/replication.html)**: HCP active-active replication, measured: timings, link health and three certificate traps
